@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>Chleb AI Demo — Your phone answered 24/7</title>
 <meta name="description" content="See Chleb AI answer, book, and win back missed calls for your business. Watch it work, then book a free 15-minute demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,8 +55,9 @@ h1 em{font-style:normal;color:var(--crust-deep)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .msgs{display:flex;flex-direction:column;gap:10px;padding-top:16px;min-height:280px}
-.m{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-.m.show{opacity:1;transform:none}
+.m{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.js .m{opacity:0;transform:translateY(8px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.js .m.show{opacity:1;transform:none}
 .m.caller{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:5px}
 .m.ai{align-self:flex-end;background:var(--crust-wash);border-bottom-right-radius:5px}
 .m.sys{align-self:center;background:none;border:1px dashed var(--line);color:var(--ink-mute);font-size:12.5px;padding:7px 14px;border-radius:999px}
@@ -95,8 +97,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:30px}
 footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-mute)}
 footer a{text-decoration:none;font-weight:600;color:var(--ink-soft)}
 footer .mark{font-size:15px}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
 @media(max-width:860px){
   .hero{padding:44px 0 10px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
@@ -108,7 +110,7 @@ footer .mark{font-size:15px}
   .bar .tel{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .m,.reveal{transition:none;opacity:1;transform:none}
+  .js .m,.js .reveal{transition:none;opacity:1;transform:none}
   .dot{animation:none}
   html{scroll-behavior:auto}
 }
