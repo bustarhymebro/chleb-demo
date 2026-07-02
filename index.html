@@ -4,363 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className="js"</script>
-<title>Chleb AI Demo — Your phone answered 24/7</title>
-<meta name="description" content="Watch Chleb AI answer a missed call and book the job, then get yours. 24/7 AI receptionist for local businesses.">
+<title>Chleb AI — Turn Every Missed Call Into a Booked Job</title>
+<meta name="description" content="24/7 AI receptionist for local businesses. Answers every call, books appointments automatically, wins back missed calls. Book a free demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍞</text></svg>">
-<meta property="og:title" content="Chleb AI — never miss another call">
-<meta property="og:description" content="24/7 AI receptionist for local businesses. Watch it answer a missed call and book the job.">
+<meta property="og:title" content="Chleb AI — Turn Every Missed Call Into a Booked Job">
+<meta property="og:description" content="24/7 AI receptionist for local businesses. Book a free demo.">
 <style>
 :root{
-  --bg:oklch(97.2% .009 85);
-  --bg-deep:oklch(94.5% .02 82);
-  --ink:oklch(21% .015 70);
-  --ink-soft:oklch(38% .015 72);
-  --ink-mute:oklch(50% .012 75);
-  --card:oklch(99.2% .004 85);
-  --line:oklch(89% .015 80);
-  --amber:oklch(74% .145 72);
-  --amber-deep:oklch(55% .125 60);
-  --amber-ink:oklch(45% .105 55);
-  --amber-wash:oklch(93.5% .045 78);
-  --roast:oklch(24% .03 55);
-  --ok:oklch(60% .13 150);
-  --shadow-lg:0 2px 4px oklch(30% .05 70/.06),0 12px 24px -6px oklch(30% .05 70/.12),0 32px 64px -12px oklch(30% .05 70/.18);
-  --shadow-md:0 1px 2px oklch(30% .05 70/.06),0 8px 20px -6px oklch(30% .05 70/.14);
-  --r-lg:24px;--r-md:16px;
+  --blue:#2563eb;--blue-deep:#1d4ed8;--blue-dark:#1e3a8a;
+  --ink:#0f172a;--ink-soft:#334155;--ink-mute:#64748b;
+  --bg:#ffffff;--bg-soft:#f1f5f9;--bg-blue:#eff6ff;
+  --line:#e2e8f0;--ok:#10b981;
+  --grad:linear-gradient(135deg,#2563eb 0%,#4f46e5 55%,#7c3aed 110%);
+  --grad-soft:linear-gradient(180deg,#eff6ff 0%,#ffffff 100%);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px -10px rgba(37,99,235,.18);
+  --shadow-lg:0 2px 6px rgba(15,23,42,.06),0 24px 60px -18px rgba(30,58,138,.35);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.marquee .lane{will-change:transform}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-::selection{background:var(--amber-wash);color:var(--amber-ink)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 
-/* ---------- top bar ---------- */
-.bar{position:sticky;top:0;z-index:60;background:oklch(97.2% .009 85/.8);backdrop-filter:blur(14px);border-bottom:1px solid oklch(89% .015 80/.6)}
-.bar .wrap{display:flex;align-items:center;gap:18px;height:64px}
-.mark{font-weight:800;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
-.mark .loaf{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--amber),var(--amber-deep));display:grid;place-items:center;color:oklch(98% .015 85);font-size:15px;box-shadow:0 3px 8px oklch(55% .125 60/.35)}
-.mark b{color:var(--amber-ink)}
-.bar .tel{margin-left:auto;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink-soft);display:flex;align-items:center;gap:7px}
-.bar .tel svg{width:15px;height:15px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--card);font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s;box-shadow:0 1px 2px oklch(20% .02 70/.2)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px oklch(20% .02 70/.45)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.small{padding:10px 18px;font-size:13.5px}
-.btn.amber{background:linear-gradient(140deg,var(--amber) 0%,var(--amber-deep) 90%);color:oklch(99% .01 85);box-shadow:0 2px 6px oklch(55% .125 60/.4),0 10px 26px -8px oklch(55% .125 60/.55)}
-.btn.amber:hover{box-shadow:0 4px 10px oklch(55% .125 60/.45),0 16px 34px -8px oklch(55% .125 60/.6)}
-.btn.ghost{background:oklch(99% .004 85/.7);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.ghost:hover{background:var(--card);box-shadow:var(--shadow-md)}
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:17px;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+.logo b{color:var(--blue)}
+.nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--ink-soft)}
+.nav-links a{text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--blue)}
+.nav .tel{margin-left:auto;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--grad);color:#fff;font-weight:700;font-size:15.5px;padding:14px 28px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.45)}
+.btn:active{transform:translateY(0)}
+.btn.small{padding:11px 20px;font-size:14px;border-radius:10px}
+.btn.white{background:#fff;color:var(--blue-deep);box-shadow:0 4px 14px rgba(15,23,42,.18)}
+.btn.white:hover{box-shadow:0 8px 24px rgba(15,23,42,.25)}
+.btn.outline{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-weight:700}
+.btn.outline:hover{border-color:#cbd5e1;box-shadow:var(--shadow)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:84px 0 40px;overflow:clip}
-.aurora{position:absolute;inset:-40% -20% auto;height:130%;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(46% 42% at 18% 28%, oklch(90% .08 75/.9) 0%, transparent 65%),
-    radial-gradient(38% 36% at 78% 16%, oklch(91% .06 45/.75) 0%, transparent 62%),
-    radial-gradient(52% 46% at 62% 74%, oklch(92% .05 95/.8) 0%, transparent 66%),
-    radial-gradient(30% 30% at 40% 50%, oklch(93% .045 60/.6) 0%, transparent 60%);
-  filter:blur(2px)}
-.grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);background:oklch(99% .01 85/.75);border:1px solid oklch(85% .06 75);padding:8px 15px;border-radius:999px;margin-bottom:22px;box-shadow:0 2px 8px oklch(55% .125 60/.12)}
-.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-h1{font-size:clamp(40px,5.6vw,66px);font-weight:800;letter-spacing:-.042em;line-height:1.02}
-h1 .flip{color:var(--amber-ink);position:relative;white-space:nowrap}
-h1 .flip svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px;overflow:visible}
-h1 .flip svg path{stroke:var(--amber);stroke-width:7;fill:none;stroke-linecap:round;opacity:.85}
-.js h1 .flip svg path{stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1s cubic-bezier(.22,1,.36,1) .9s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.sub{margin:24px 0 30px;font-size:18.5px;color:var(--ink-soft);max-width:44ch;line-height:1.6}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.cta-note{font-size:13.5px;color:var(--ink-mute);margin-top:14px;display:flex;align-items:center;gap:7px}
-.cta-note svg{width:14px;height:14px;color:var(--ok);flex:none}
+/* hero */
+.hero{position:relative;background:var(--grad-soft);padding:88px 0 110px;overflow:clip}
+.hero .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.hero .orb.o1{width:520px;height:520px;background:#bfdbfe;top:-180px;right:-120px}
+.hero .orb.o2{width:420px;height:420px;background:#ddd6fe;bottom:-220px;left:-140px;opacity:.4}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--blue-deep);box-shadow:var(--shadow);margin-bottom:22px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(38px,5vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:22px 0 32px;font-size:18.5px;color:var(--ink-soft);max-width:46ch;line-height:1.65}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-note{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:13.5px;color:var(--ink-mute);font-weight:600}
+.hero-note span{display:flex;align-items:center;gap:7px}
+.hero-note svg{width:15px;height:15px;color:var(--ok);flex:none}
 
-/* phone mockup */
-.stage{position:relative;padding:12px 0 26px}
-.device{position:relative;margin-left:auto;width:min(390px,100%);background:linear-gradient(170deg,oklch(99.4% .004 85),oklch(97.5% .01 82));border:1px solid oklch(91% .015 80);border-radius:38px;padding:14px;box-shadow:var(--shadow-lg)}
-.device:before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:var(--ink);border-radius:999px;opacity:.92}
-.screen{background:var(--card);border-radius:27px;padding:44px 15px 16px;border:1px solid var(--line);min-height:430px}
-.phone-head{display:flex;align-items:center;gap:9px;padding:0 4px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-mute);font-weight:600}
-.dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2.4s infinite}
-.msgs{display:flex;flex-direction:column;gap:9px;padding-top:14px}
-.m{max-width:86%;padding:10px 13px;border-radius:15px;font-size:13.8px;line-height:1.42}
-.js .m{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+/* hero visual: chat card */
+.demo-card{position:relative;background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid var(--line);overflow:hidden}
+.demo-head{background:var(--grad);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:11px}
+.demo-head .avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:17px}
+.demo-head b{font-size:15px;display:block}
+.demo-head small{font-size:12px;opacity:.85;display:flex;align-items:center;gap:6px}
+.demo-head .live{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+.msgs{padding:20px;display:flex;flex-direction:column;gap:10px;min-height:330px;background:#f8fafc}
+.m{max-width:85%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.45;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.js .m{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
 .js .m.show{opacity:1;transform:none}
-.m.caller{align-self:flex-start;background:var(--bg-deep);border-bottom-left-radius:5px}
-.m.ai{align-self:flex-end;background:linear-gradient(150deg,var(--amber-wash),oklch(91% .055 72));border-bottom-right-radius:5px}
-.m.sys{align-self:center;background:none;border:1.5px dashed var(--line);color:var(--ink-mute);font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:999px}
-.m.booked{align-self:center;background:oklch(92% .05 150);color:oklch(34% .09 150);font-weight:700;font-size:12.8px;border-radius:999px;box-shadow:0 4px 14px -4px oklch(60% .13 150/.5)}
-.who{display:block;font-size:9.8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:3px}
-/* floating chips */
-.chip-f{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;z-index:2}
-.chip-f svg{width:16px;height:16px;flex:none}
-.chip-f small{display:block;font-weight:500;color:var(--ink-mute);font-size:11px}
-.js .chip-f{animation:float 5.5s ease-in-out infinite}
-.chip-1{top:6%;left:-4%;animation-delay:.4s}
-.chip-2{bottom:16%;left:-9%;animation-delay:1.6s}
-.chip-3{top:38%;right:-5%;animation-delay:2.6s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.m.caller{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.m.ai{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.m.ai .who{color:#bfdbfe}
+.m.sys{align-self:center;background:none;border:1.5px dashed #cbd5e1;color:var(--ink-mute);font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;box-shadow:none}
+.m.booked{align-self:center;background:#d1fae5;color:#065f46;font-weight:700;font-size:13px;border-radius:999px}
+.who{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:3px}
+.badge-f{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:var(--shadow-lg);border:1px solid var(--line);display:flex;align-items:center;gap:10px;z-index:2}
+.badge-f small{display:block;font-weight:500;color:var(--ink-mute);font-size:11.5px}
+.badge-f .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.js .badge-f{animation:float 5s ease-in-out infinite}
+.b1{top:-22px;right:-14px}.b2{bottom:-20px;left:-18px;animation-delay:1.8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-/* marquee */
-.marquee{border-block:1px solid var(--line);background:oklch(98.4% .006 85);padding:15px 0;overflow:hidden;position:relative}
-.marquee .lane{display:flex;gap:0;width:max-content}
-.js .marquee .lane{animation:slide 30s linear infinite}
-@keyframes slide{to{transform:translateX(-50%)}}
-.marquee span{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
-.marquee span:after{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+/* trust strip */
+.trust{padding:22px 0;border-bottom:1px solid var(--line);background:#fff}
+.trust .wrap{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--ink-mute);font-size:14px;font-weight:600}
+.trust b{color:var(--ink)}
+.stars{color:#f59e0b;letter-spacing:2px;font-size:15px}
 
-/* ---------- sections ---------- */
-section{padding:76px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:14px}
-.eyebrow:before{content:"";width:22px;height:2.5px;border-radius:2px;background:var(--amber)}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.06;max-width:24ch}
-.lede{margin-top:14px;color:var(--ink-soft);font-size:17px;max-width:52ch}
+/* sections */
+section{padding:88px 0}
+.center{text-align:center;max-width:640px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--bg-blue);padding:7px 16px;border-radius:999px;margin-bottom:16px}
+h2{font-size:clamp(30px,3.8vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.lede{margin-top:16px;color:var(--ink-soft);font-size:17.5px}
 
-/* bento */
-.bento{margin-top:42px;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;gap:14px}
-.cell{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
-.cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.cell h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:7px}
-.cell p{font-size:14px;color:var(--ink-soft);line-height:1.5;max-width:40ch}
-.cell .tag{position:absolute;top:20px;right:20px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-wash);padding:5px 10px;border-radius:999px}
-.c-answer{grid-column:span 4;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,oklch(99.2% .004 85) 30%,var(--amber-wash))}
-.c-answer .rings{position:absolute;top:-64px;right:-64px;width:300px;height:300px;pointer-events:none}
-.c-answer .rings i{position:absolute;inset:0;border:1.5px solid oklch(74% .145 72/.4);border-radius:50%}
-.js .c-answer .rings i{animation:ring 3.2s cubic-bezier(.22,1,.36,1) infinite}
-.c-answer .rings i:nth-child(2){animation-delay:1.05s}.c-answer .rings i:nth-child(3){animation-delay:2.1s}
-@keyframes ring{0%{transform:scale(.45);opacity:0}30%{opacity:.9}100%{transform:scale(1);opacity:0}}
-.c-answer .big{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-bottom:10px}
-.c-answer .big b{color:var(--amber-ink)}
-.c-clock{grid-column:span 2;grid-row:span 2;background:var(--roast);color:oklch(95% .012 85);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between}
-.c-clock .time{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.c-clock .lbl{color:oklch(72% .04 80);font-size:13.5px;font-weight:600}
-.c-clock .lbl b{color:var(--amber)}
-.c-text{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
-.mini-msg{background:var(--bg-deep);border-radius:12px;border-bottom-left-radius:4px;padding:9px 12px;font-size:12.8px;max-width:95%}
-.mini-msg.out{background:var(--amber-wash);border-radius:12px;border-bottom-right-radius:4px;align-self:flex-end}
-.mini-msg small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:2px}
-.c-cal{grid-column:span 4;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end}
-.slots{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-.slot{padding:9px 15px;border-radius:11px;border:1.5px solid var(--line);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-mute);background:var(--card)}
-.slot.taken{border-color:transparent;background:linear-gradient(150deg,var(--amber-wash),oklch(90% .06 72));color:var(--amber-ink);position:relative}
-.slot.taken:after{content:"✓";margin-left:7px;font-weight:800}
-.c-stat{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:6px;background:linear-gradient(150deg,var(--card),oklch(97% .02 80))}
-.c-stat .n{font-size:clamp(42px,4.6vw,58px);font-weight:800;letter-spacing:-.04em;color:var(--amber-ink);font-variant-numeric:tabular-nums;line-height:1}
-.c-stat p{max-width:none}
-.c-human{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,oklch(99.2% .004 85),oklch(96.5% .025 95))}
-.c-human blockquote{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.4}
-.c-human blockquote b{color:var(--amber-ink)}
-.c-human cite{font-style:normal;font-size:13px;color:var(--ink-mute);margin-top:10px;font-weight:600}
+/* feature cards */
+.cards{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;transition:transform .22s ease,box-shadow .22s ease;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px}
+.card .ic svg{width:26px;height:26px}
+.ic.blue{background:var(--bg-blue)}.ic.blue svg{stroke:var(--blue)}
+.ic.violet{background:#f5f3ff}.ic.violet svg{stroke:#7c3aed}
+.ic.green{background:#ecfdf5}.ic.green svg{stroke:#059669}
+.card h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.card p{font-size:15px;color:var(--ink-soft);line-height:1.65}
+.card .link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}
 
-/* steps */
-.steps{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step;position:relative}
-.steps:before{content:"";position:absolute;top:29px;left:9%;right:9%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 20px);z-index:0}
-.step{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
-.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.step .n{counter-increment:step;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,var(--amber),var(--amber-deep));color:oklch(99% .01 85);font-weight:800;font-size:21px;box-shadow:0 6px 16px -4px oklch(55% .125 60/.55);margin-bottom:18px}
-.step .n:before{content:counter(step)}
-.step h4{font-size:18.5px;font-weight:800;margin-bottom:7px;letter-spacing:-.02em}
+/* how it works */
+.how{background:var(--bg-soft)}
+.steps{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:#fff;border-radius:20px;padding:34px 30px;border:1px solid var(--line);position:relative}
+.step .n{position:absolute;top:-18px;left:30px;width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(37,99,235,.4)}
+.step h4{font-size:18.5px;font-weight:800;margin:14px 0 9px;letter-spacing:-.015em}
 .step p{font-size:14.5px;color:var(--ink-soft)}
 
-/* proof band */
-.proof{background:var(--roast);color:oklch(94% .012 85);border-radius:28px;padding:56px;position:relative;overflow:hidden}
-.proof:before{content:"";position:absolute;top:-70px;right:-70px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,oklch(74% .145 72/.28),transparent 70%)}
-.proof p{font-size:clamp(21px,2.8vw,29px);font-weight:700;letter-spacing:-.02em;line-height:1.4;max-width:30ch;position:relative}
-.proof p b{color:var(--amber)}
-.proof .fine{font-size:14px;font-weight:500;color:oklch(70% .015 85);margin-top:18px;max-width:none}
+/* stats band */
+.stats{background:var(--grad);border-radius:26px;padding:60px 50px;color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;overflow:hidden}
+.stats:before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.08);top:-200px;right:-100px}
+.stat{text-align:center;position:relative}
+.stat .n{font-size:clamp(38px,4.6vw,54px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.stat p{margin-top:8px;font-size:15px;color:#dbeafe;font-weight:600}
 
 /* booking */
-#book .frame{margin-top:36px;background:var(--card);border-radius:28px;overflow:hidden;min-height:660px;position:relative;box-shadow:0 0 0 1px var(--line),0 0 0 7px oklch(74% .145 72/.14),var(--shadow-lg)}
+.book-sec{background:var(--bg-soft)}
+#book .frame{margin:52px auto 0;max-width:900px;background:#fff;border-radius:24px;overflow:hidden;min-height:660px;position:relative;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
 #book iframe{width:100%;height:780px;border:0;display:block}
-.frame-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--card)}
+.frame-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff}
 .frame-poster p{color:var(--ink-mute);font-size:15px}
-.frame-poster p a{color:var(--amber-ink);font-weight:800;text-decoration:none}
+.frame-poster p a{color:var(--blue);font-weight:800;text-decoration:none}
+
+/* final cta */
+.final{background:var(--blue-dark);color:#fff;text-align:center;padding:90px 0}
+.final h2{color:#fff;max-width:none}
+.final p{margin:16px auto 32px;color:#bfdbfe;font-size:17.5px;max-width:52ch}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:38px 0 110px;margin-top:20px}
-footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-mute)}
-footer a{text-decoration:none;font-weight:700;color:var(--ink-soft)}
+footer{background:#0b1220;color:#94a3b8;padding:44px 0}
+footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;font-size:14px}
+footer a{text-decoration:none;font-weight:600;color:#cbd5e1}
+footer .logo{color:#fff;font-size:17px}
+footer .logo b{color:#60a5fa}
 
-/* sticky mobile CTA */
+/* sticky mobile cta */
 .sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;display:none;gap:10px}
-.sticky-cta .btn{flex:1;justify-content:center;padding:16px}
+.sticky-cta .btn{flex:1}
 
 .reveal{--d:0ms}
-.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.22,1,.36,1) var(--d),transform .65s cubic-bezier(.22,1,.36,1) var(--d)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
 .js .reveal.in{opacity:1;transform:none}
 
 @media(max-width:960px){
-  .hero{padding:48px 0 16px}
-  .hero-grid{grid-template-columns:1fr;gap:40px}
-  .device{margin:0 auto}
-  .chip-2{left:-2%}
-  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
-  .c-answer,.c-clock,.c-text,.c-cal,.c-stat,.c-human{grid-column:span 2;grid-row:auto;min-height:170px}
-  .steps{grid-template-columns:1fr}
-  .steps:before{display:none}
-  .proof{padding:36px 26px}
-  .bar .tel{display:none}
+  .nav-links,.nav .tel{display:none}
+  .hero{padding:52px 0 70px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .cards,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr;gap:30px;padding:44px 28px}
+  .b1{right:0}.b2{left:0}
   .sticky-cta{display:flex}
-  footer{padding-bottom:130px}
+  footer{padding-bottom:120px}
 }
 @media(prefers-reduced-motion:reduce){
   .js .m,.js .reveal{transition:none;opacity:1;transform:none}
-  .js .chip-f,.dot-live,.kicker .dot,.js .c-answer .rings i{animation:none}
-  .js .marquee .lane{animation:none}
-  .js h1 .flip svg path{animation:none;stroke-dashoffset:0}
+  .js .badge-f{animation:none}.pill .dot,.demo-head .live{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<div class="bar"><div class="wrap">
-  <div class="mark"><span class="loaf">🍞</span>Chleb <b>AI</b></div>
-  <a class="tel" href="tel:+18136948671"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(813) 694-8671</a>
-  <a class="btn small amber" href="#book">Book a demo</a>
-</div></div>
+<nav class="nav"><div class="wrap">
+  <div class="logo"><i>🍞</i>Chleb <b>AI</b></div>
+  <div class="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#book">Book a demo</a></div>
+  <a class="tel" href="tel:+18136948671">(813) 694-8671</a>
+  <a class="btn small" href="#book">Book FREE Demo</a>
+</div></nav>
 
 <header class="hero">
-  <div class="aurora"></div><div class="grain"></div>
+  <div class="orb o1"></div><div class="orb o2"></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker"><span class="dot"></span>Live demo · it's answering right now</span>
-      <h1>Your phone rings while your hands are full.<br><span class="flip">We answer.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 C 60 2, 150 2, 296 8"/></svg></span></h1>
-      <p class="sub">Chleb AI picks up every call to your business, day or night, books the job straight into your calendar, and texts back the callers you miss. Watch it work on the right, then get yours.</p>
+      <span class="pill"><span class="dot"></span>Live right now — it's answering calls as you read this</span>
+      <h1>Turn Every Missed Call Into a <span>Booked Job</span> — Automatically</h1>
+      <p class="sub">Chleb AI answers your business phone 24/7, books appointments straight into your calendar, and texts back every caller you miss. You work. It books.</p>
       <div class="cta-row">
-        <a class="btn amber" href="#book">Book a free 15-min demo</a>
-        <a class="btn ghost" href="tel:+18136948671">Call us. It answers.</a>
+        <a class="btn" href="#book">Book FREE Demo</a>
+        <a class="btn outline" href="tel:+18136948671">Call the AI yourself</a>
       </div>
-      <p class="cta-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The number above is answered by the same AI we sell. Try it before you book.</p>
+      <div class="hero-note">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Live in days</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Keep your number</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hear it before you pay</span>
+      </div>
     </div>
-    <div class="stage">
-      <div class="chip-f chip-1"><svg viewBox="0 0 24 24" fill="none" stroke="oklch(60% .13 150)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Booked: 8:30 AM<small>added to your calendar</small></span></div>
-      <div class="chip-f chip-2"><svg viewBox="0 0 24 24" fill="none" stroke="oklch(55% .125 60)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg><span>Missed call at 7:41<small>texted back in 9 seconds</small></span></div>
-      <div class="chip-f chip-3"><svg viewBox="0 0 24 24" fill="none" stroke="oklch(55% .125 60)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Answered in 2 rings<small>Tuesday, after closing</small></span></div>
-      <div class="device"><div class="screen">
-        <div class="phone-head"><span class="dot-live"></span>Tuesday, 7:42 PM · after closing</div>
-        <div class="msgs" id="msgs">
-          <div class="m sys">Incoming call · owner busy on a job</div>
-          <div class="m ai"><span class="who">Chleb AI · picks up in 2 rings</span>Thanks for calling Rodriguez Plumbing, this is the after-hours assistant. What's going on tonight?</div>
-          <div class="m caller"><span class="who">Caller</span>Water heater's leaking all over my garage. Can somebody come tomorrow morning?</div>
-          <div class="m ai"><span class="who">Chleb AI</span>That's no fun. I've got 8:30 or 10:00 tomorrow morning open. Which works better?</div>
-          <div class="m caller"><span class="who">Caller</span>8:30. I'm at 4112 Maple.</div>
-          <div class="m booked">✓ Booked 8:30 AM · calendar updated · owner texted</div>
+    <div style="position:relative">
+      <div class="badge-f b1"><span class="ic" style="background:#d1fae5"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span><span>Booked: 8:30 AM<small>added to your calendar</small></span></div>
+      <div class="demo-card">
+        <div class="demo-head">
+          <span class="avatar">🍞</span>
+          <div><b>Chleb AI Receptionist</b><small><span class="live"></span>On call · Tuesday 7:42 PM, after closing</small></div>
         </div>
-      </div></div>
+        <div class="msgs" id="msgs">
+          <div class="m sys">Incoming call — owner busy on a job</div>
+          <div class="m ai"><span class="who">Chleb AI · answers in 2 rings</span>Thanks for calling Rodriguez Plumbing! This is the after-hours assistant. What's going on tonight?</div>
+          <div class="m caller"><span class="who">Caller</span>Water heater's leaking all over my garage. Can somebody come tomorrow morning?</div>
+          <div class="m ai"><span class="who">Chleb AI</span>I can get you taken care of. Tomorrow I have 8:30 or 10:00 AM open — which works better?</div>
+          <div class="m caller"><span class="who">Caller</span>8:30. I'm at 4112 Maple.</div>
+          <div class="m booked">✓ Booked 8:30 AM — calendar updated, owner texted the details</div>
+        </div>
+      </div>
+      <div class="badge-f b2"><span class="ic" style="background:var(--bg-blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><span>Missed call at 7:41 PM<small>texted back in 9 seconds</small></span></div>
     </div>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="lane" id="lane"></div></div>
+<div class="trust"><div class="wrap">
+  <span class="stars">★★★★★</span>
+  <span><b>3,500+ websites built</b> for local businesses — plumbers, salons, dealerships, med spas, lawn care, food trucks</span>
+</div></div>
 
-<section id="what"><div class="wrap">
-  <p class="eyebrow reveal">What it does</p>
-  <h2 class="reveal">Three jobs it never gets tired of</h2>
-  <p class="lede reveal">No menus, no "press 1". It talks like a person, knows your business, and gets people booked.</p>
-  <div class="bento">
-    <div class="cell c-answer reveal">
-      <div class="rings"><i></i><i></i><i></i></div>
-      <span class="tag">24/7</span>
-      <div class="big">Answers <b>every call</b>, even at 2 AM</div>
-      <p>Nights, weekends, lunch rush, mid-haircut. It picks up in under two rings, sounds human, and never puts anyone on hold. Every call you can't grab is a job walking to your competitor. Not anymore.</p>
+<section id="features"><div class="wrap">
+  <div class="center">
+    <span class="eyebrow reveal">What it does</span>
+    <h2 class="reveal">Your best employee never sleeps</h2>
+    <p class="lede reveal">No menus, no "press 1", no voicemail graveyard. It talks like a person, knows your business, and gets people booked.</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal">
+      <span class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <h3>Answers every call, 24/7</h3>
+      <p>Nights, weekends, lunch rush, mid-haircut. Picks up in under two rings, sounds human, never puts anyone on hold. Every call you can't grab stops being a lost job.</p>
     </div>
-    <div class="cell c-clock reveal" style="--d:80ms">
-      <div><span class="tag" style="background:oklch(35% .04 55);color:var(--amber)">Right now</span></div>
-      <div>
-        <div class="time" id="clock">–:––</div>
-        <div class="lbl">Whatever time it is where you are, <b>it's on shift.</b></div>
-      </div>
+    <div class="card reveal" style="--d:110ms">
+      <span class="ic violet"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+      <h3>Books appointments for you</h3>
+      <p>It doesn't take messages — it takes appointments. Callers pick a time, it lands on your calendar, they get a confirmation text, you get the details. No double-booking.</p>
     </div>
-    <div class="cell c-text reveal" style="--d:120ms">
-      <span class="tag">Missed-call rescue</span>
-      <div class="mini-msg out"><small>Chleb AI · 9 sec later</small>Sorry we missed you! What do you need? We can get you booked right here.</div>
-      <div class="mini-msg"><small>Caller</small>Oh great. Do you have anything Thursday?</div>
-      <p style="margin-top:6px">Hang-ups get a text in seconds. Most people never call the next guy once you've texted back.</p>
-    </div>
-    <div class="cell c-cal reveal" style="--d:160ms">
-      <span class="tag">Real bookings</span>
-      <h3>Straight into your calendar</h3>
-      <p>It doesn't take messages, it takes appointments. Confirmed time, confirmation text to them, details to you. No back-and-forth, no double-booking.</p>
-      <div class="slots"><span class="slot taken">8:30 AM</span><span class="slot">10:00 AM</span><span class="slot taken">1:15 PM</span><span class="slot">3:30 PM</span><span class="slot taken">5:00 PM</span></div>
-    </div>
-    <div class="cell c-stat reveal" style="--d:200ms">
-      <div class="n" id="count" data-target="3593">0</div>
-      <h3>websites built for local businesses</h3>
-      <p>Real count from our own system. No invented numbers anywhere on this page.</p>
-    </div>
-    <div class="cell c-human reveal" style="--d:240ms">
-      <blockquote>"Callers pick a time and hang up happy. <b>Most never realize it wasn't a person.</b>"</blockquote>
-      <cite>What we build it to do, in one sentence</cite>
+    <div class="card reveal" style="--d:220ms">
+      <span class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span>
+      <h3>Wins back missed calls</h3>
+      <p>Caller hangs up before it picks up? They get a text in seconds: "Sorry we missed you — what do you need?" Most people never call your competitor once you've texted back.</p>
     </div>
   </div>
 </div></section>
 
-<section id="how" style="padding-top:10px"><div class="wrap">
-  <p class="eyebrow reveal">How it works</p>
-  <h2 class="reveal">Live in days, not months</h2>
+<section class="how" id="how"><div class="wrap">
+  <div class="center">
+    <span class="eyebrow reveal">How it works</span>
+    <h2 class="reveal">Live in days, not months</h2>
+  </div>
   <div class="steps">
-    <div class="step reveal"><span class="n"></span><h4>15-minute demo call</h4><p>You tell us what your business does and how you book work. You'll hear the AI live on the call.</p></div>
-    <div class="step reveal" style="--d:100ms"><span class="n"></span><h4>We build your receptionist</h4><p>Trained on your services, prices, hours, and service area. You approve how it sounds before it ever answers.</p></div>
-    <div class="step reveal" style="--d:200ms"><span class="n"></span><h4>Forward your phone</h4><p>Keep your number. Forward missed calls or everything, your choice. Change it any time.</p></div>
+    <div class="step reveal"><span class="n">1</span><h4>Book a 15-minute demo</h4><p>Tell us what your business does and how you book work. You'll hear the AI live on the call — judge it with your own ears.</p></div>
+    <div class="step reveal" style="--d:110ms"><span class="n">2</span><h4>We build your receptionist</h4><p>Trained on your services, prices, hours, and service area. You approve exactly how it sounds before it ever answers a real customer.</p></div>
+    <div class="step reveal" style="--d:220ms"><span class="n">3</span><h4>Forward your phone</h4><p>Keep your number. Forward missed calls or everything — your choice, changeable any time. That's the whole setup on your end.</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:6px"><div class="wrap">
-  <div class="proof reveal">
-    <p>We've built <b>3,500+ websites</b> for local businesses and answer their phones around the clock. No fake reviews here, no invented numbers. <b>Book the demo and judge it with your own ears.</b></p>
-    <p class="fine">Plumbers, salons, dealerships, med spas, lawn care, food trucks, and anyone else whose hands are too busy to hold a phone.</p>
+<section><div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><div class="n" data-count="3593">0</div><p>websites built for local businesses</p></div>
+    <div class="stat"><div class="n">24/7</div><p>on shift — nights, weekends, holidays</p></div>
+    <div class="stat"><div class="n">&lt; 2 rings</div><p>to answer, every single time</p></div>
   </div>
+  <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--ink-mute)">Real numbers from our own system. No invented stats, no fake reviews — hear it live instead.</p>
 </div></section>
 
-<section id="book" style="padding-top:10px"><div class="wrap">
-  <p class="eyebrow reveal">The only button that matters</p>
-  <h2 class="reveal">Pick a time. That's the whole pitch.</h2>
+<section class="book-sec" id="book"><div class="wrap">
+  <div class="center">
+    <span class="eyebrow reveal">Book your demo</span>
+    <h2 class="reveal">Pick a time. That's the whole pitch.</h2>
+    <p class="lede reveal">15 minutes. You'll hear the AI answer live, and we'll map it to how your business books work.</p>
+  </div>
   <div class="frame reveal" id="bookframe">
     <div class="frame-poster" id="poster">
-      <a class="btn amber" id="loadcal" href="#book">Open the calendar</a>
-      <p>Loads our live booking calendar. Or just call <a href="tel:+18136948671">(813) 694-8671</a>.</p>
+      <a class="btn" id="loadcal" href="#book">Open the calendar</a>
+      <p>Loads our live booking calendar — or just call <a href="tel:+18136948671">(813) 694-8671</a>.</p>
     </div>
   </div>
 </div></section>
 
+<section class="final">
+  <div class="wrap">
+    <h2>Stop losing jobs to voicemail</h2>
+    <p>Your competitors miss calls too. The first one of you to fix it wins the neighborhood.</p>
+    <a class="btn white" href="#book">Book FREE Demo</a>
+  </div>
+</section>
+
 <footer><div class="wrap">
-  <div class="mark"><span class="loaf">🍞</span>Chleb <b>AI</b></div>
+  <div class="logo"><i style="width:30px;height:30px;border-radius:8px;font-size:15px">🍞</i>Chleb <b>AI</b></div>
   <a href="https://chleb.ai">chleb.ai</a>
   <a href="tel:+18136948671">(813) 694-8671</a>
   <span style="margin-left:auto">© 2026 Chleb Holdings LLC</span>
 </div></footer>
 
 <div class="sticky-cta">
-  <a class="btn amber" href="#book">Book a demo</a>
-  <a class="btn ghost" href="tel:+18136948671" style="flex:0 0 auto">Call</a>
+  <a class="btn" href="#book">Book FREE Demo</a>
+  <a class="btn outline" href="tel:+18136948671" style="flex:0 0 auto;background:#fff">Call</a>
 </div>
 
 <script>
 (function(){
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // marquee content (duplicated for seamless loop)
-  var verts = "Plumbers·Salons·Dealerships·Med Spas·Lawn Care·Food Trucks·HVAC·Detailing·Barbers·Handymen".split("·");
-  var lane = document.getElementById("lane");
-  var half = verts.map(function(v){ return "<span>"+v+"</span>"; }).join("");
-  lane.innerHTML = half + half;
-
-  // live clock (visitor's local time: honest "right now")
-  function tick(){
-    var d = new Date(), h = d.getHours(), m = d.getMinutes();
-    var ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
-    document.getElementById("clock").textContent = h + ":" + (m < 10 ? "0" : "") + m + " " + ampm;
-  }
-  tick(); setInterval(tick, 15000);
-
-  // transcript loop
   var msgs = Array.prototype.slice.call(document.querySelectorAll("#msgs .m"));
   if (reduced) { msgs.forEach(function(m){ m.classList.add("show"); }); }
   else {
@@ -375,31 +323,26 @@ footer a{text-decoration:none;font-weight:700;color:var(--ink-soft)}
     }
     play();
   }
-
-  // reveals
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
   },{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-
-  // counter
-  var counted = false;
+  setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); }, 2500);
+  var counted = false, counter = document.querySelector("[data-count]");
   new IntersectionObserver(function(es,ob){
     es.forEach(function(e){
       if(!e.isIntersecting || counted) return;
       counted = true; ob.disconnect();
-      var el = e.target, target = +el.dataset.target;
-      if (reduced) { el.textContent = target.toLocaleString(); return; }
+      var target = +counter.dataset.count;
+      if (reduced) { counter.textContent = target.toLocaleString(); return; }
       var t0 = performance.now();
       (function step(now){
         var p = Math.min((now - t0) / 1400, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString();
+        counter.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString();
         if (p < 1) requestAnimationFrame(step);
       })(t0);
     });
-  },{threshold:.5}).observe(document.getElementById("count"));
-
-  // booking iframe: lazy on click or approach
+  },{threshold:.5}).observe(counter);
   var loaded = false;
   function loadCal(){
     if (loaded) return; loaded = true;
